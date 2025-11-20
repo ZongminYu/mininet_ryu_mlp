@@ -9,48 +9,48 @@ from ipaddress import IPv4Address
 import train
 
 ACCESS_SWITCH_ID = 1
-LOW_SWITCH_ID = 2
-HIGH_SWITCH_ID = 3
+S2_SWITCH_ID = 2
+S3_SWITCH_ID = 3
 CORE_SWITCH_ID = 4
 
 PORT_MAP = {
-    ACCESS_SWITCH_ID: {'host': 1, 'to_low': 2, 'to_high': 3},
-    LOW_SWITCH_ID: {'from_access': 1, 'to_core': 2},
-    HIGH_SWITCH_ID: {'from_access': 1, 'to_core': 2},
-    CORE_SWITCH_ID: {'from_low': 1, 'from_high': 2, 'to_nat': 3},
+    ACCESS_SWITCH_ID: {'host': 1, 'to_s2': 2, 'to_s3': 3},
+    S2_SWITCH_ID: {'from_access': 1, 'to_core': 2},
+    S3_SWITCH_ID: {'from_access': 1, 'to_core': 2},
+    CORE_SWITCH_ID: {'from_s2': 1, 'from_s3': 2, 'to_nat': 3},
 }
 
 IQIYI_IP = '39.156.66.10'
 BAIDU_IP = '220.181.38.148'
 GOOGLE_DNS_IP = '8.8.8.8'
 HOST_IP = '10.0.0.1'
-DEFAULT_PATH = 'low'
+DEFAULT_PATH = 's2'
 
 PATH_PREF = {
-    IQIYI_IP: 'high',
-    BAIDU_IP: 'low',
-    GOOGLE_DNS_IP: 'high',
+    IQIYI_IP: 's3',
+    BAIDU_IP: 's2',
+    GOOGLE_DNS_IP: 's3',
 }
 
 PATH_METRICS = {
-    'low': {'delay': 100.0, 'bandwidth': 50.0},
-    'high': {'delay': 5.0, 'bandwidth': 1000.0},
+    's2': {'delay': 100.0, 'bandwidth': 50.0},
+    's3': {'delay': 5.0, 'bandwidth': 1000.0},
 }
 
 PATH_CONFIG = {
-    'low': {
-        'access_out': 'to_low',
-        'middle_id': LOW_SWITCH_ID,
+    's2': {
+        'access_out': 'to_s2',
+        'middle_id': S2_SWITCH_ID,
         'middle_from_access': 'from_access',
         'middle_to_core': 'to_core',
-        'core_from_middle': 'from_low',
+        'core_from_middle': 'from_s2',
     },
-    'high': {
-        'access_out': 'to_high',
-        'middle_id': HIGH_SWITCH_ID,
+    's3': {
+        'access_out': 'to_s3',
+        'middle_id': S3_SWITCH_ID,
         'middle_from_access': 'from_access',
         'middle_to_core': 'to_core',
-        'core_from_middle': 'from_high',
+        'core_from_middle': 'from_s3',
     },
 }
 
