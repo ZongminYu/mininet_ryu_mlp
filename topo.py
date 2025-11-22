@@ -33,10 +33,10 @@ def networkWithInternet():
 
     # 创建主机和交换机
     h1 = net.addHost('h1', ip='10.0.0.1/24', defaultRoute='via 10.0.0.254')
-    s1 = net.addSwitch('s1', failMode='secure', protocols='OpenFlow13')  # 接入
-    s2 = net.addSwitch('s2', failMode='secure', protocols='OpenFlow13')  # 低速支路
-    s3 = net.addSwitch('s3', failMode='secure', protocols='OpenFlow13')  # 高速支路
-    s4 = net.addSwitch('s4', failMode='secure', protocols='OpenFlow13')  # 汇聚/NAT
+    s1 = net.addSwitch('s1', failMode='secure', protocols='OpenFlow13')  
+    s2 = net.addSwitch('s2', failMode='secure', protocols='OpenFlow13')  
+    s3 = net.addSwitch('s3', failMode='secure', protocols='OpenFlow13')  
+    s4 = net.addSwitch('s4', failMode='secure', protocols='OpenFlow13')  
     
     # 创建NAT网关节点
     nat = net.addNAT('nat', ip='10.0.0.254/24', connect=False)
